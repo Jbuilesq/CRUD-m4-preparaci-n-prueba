@@ -40,9 +40,13 @@ app.post('/books', (req, res) => {
 
 
 // GET lee todos los registros que hay (R de CRUD)
-app.get('/getBooks', (req, res) => {
+app.get('/books', (req, res) => {
     // Consulta SQL para obtener todos los empleados
-    const sql = 'SELECT * FROM books';
+    const sql = 'SELECT * FROM vista_libro_usuario ORDER BY idBook ASC';
+    // CREATE VIEW nombreDeLaVista AS
+    // SELECT b.idBook, b.title, b.author, b.publisher, b.intro, b.chapters, u.name FROM books b JOIN users u ON b.idUser = u.idUser;
+
+
 
     // Ejecuta la consulta sin parámetros
     db.query(sql, (err, results) => {
