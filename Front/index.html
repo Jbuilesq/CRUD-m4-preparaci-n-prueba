@@ -16,6 +16,8 @@
     <div class="container">
         <h1>CRUD Libreria</h1>
         <button id="btnCreateBook" type="button" class="btn btn-primary"  >Crear Libro</button>
+        <button id="btnLoadBooksCSV" type="button" class="btn btn-primary"  >Cargar libros CSV</button>
+        <button id="btnLoadUsersCSV" type="button" class="btn btn-primary"  >Cargar usuarios CSV</button>
         <table id="tableBooks" class="table table-striped">
             <thead>
                 <tr class="text-center">
@@ -66,10 +68,19 @@
             <label for="recipient-chapter" class="col-form-label">Capitulos</label>
             <input type="text" class="form-control" id="recipient-chapter">
           </div>
+
           <div class="mb-3">
             <label for="recipient-user" class="col-form-label">Prestado a</label>
-            <input type="list" class="form-control" id="recipient-user">
+            <input type="text" class="form-control" id="recipient-user" list="usersList"
+              placeholder="Escribe o selecciona un usuario">
+            <datalist id="usersList"></datalist>
+            <!-- Campo oculto para guardar el idUser -->
+            <input type="hidden" id="recipient-user-id">
           </div>
+          <!-- <div class="mb-3">
+            <label for="recipient-user" class="col-form-label">Prestado a</label>
+            <input type="list" class="form-control" id="recipient-user">
+          </div> -->
         </div>
         <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
